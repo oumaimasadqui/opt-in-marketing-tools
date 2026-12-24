@@ -10,6 +10,18 @@
 <link rel="icon" href="/favicon.ico" sizes="any">
 <title>The marketing toolbox | opt-in for marketing</title>
 <meta name="description" content="A curated directory of tools for marketers, from content to paid media.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="opt-in for marketing">
+<meta property="og:title" content="The marketing toolbox | opt-in for marketing">
+<meta property="og:description" content="A curated directory of tools for marketers, from content to paid media.">
+<meta property="og:url" content="https://opt-in-marketing-tools-oumaima17.vercel.app/">
+<meta property="og:image" content="https://opt-in-marketing-tools-oumaima17.vercel.app/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="The marketing toolbox | opt-in for marketing">
+<meta name="twitter:description" content="A curated directory of tools for marketers, from content to paid media.">
+<meta name="twitter:image" content="https://opt-in-marketing-tools-oumaima17.vercel.app/og-image.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -360,7 +372,8 @@ const fresh=shared.filter(n=>!saved(n)).length;
 el.innerHTML='<section style="background:#e5ffb8;border-radius:16px;padding:24px;display:flex;flex-direction:column;gap:16px"><h3 style="margin:0;'+H+';font-size:20px;line-height:26px;font-weight:700;letter-spacing:-0.01em">Shared stack · '+shared.length+'</h3><p style="margin:0;font-size:15px;line-height:22px">Someone sent you their tool stack.</p><div style="display:flex;flex-wrap:wrap;gap:8px">'+shared.map(n=>'<a href="'+esc(withUtm(ALL[n].url))+'" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;min-height:44px;box-sizing:border-box;padding:0 16px;border-radius:999px;background:#ffffff;color:#012b1b;font-size:15px;font-weight:600;text-decoration:none">'+esc(n)+'</a>').join('')+'</div><div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px">'+(fresh?'<button type="button" class="shared-add" style="height:44px;padding:0 24px;border:0;border-radius:999px;background:#012b1b;color:#e5ffb8;font-family:inherit;font-size:15px;font-weight:600;cursor:pointer">Save all to my stack</button>':'')+'<button type="button" class="shared-dismiss" style="min-height:44px;padding:0 16px;border:0;background:transparent;color:#012b1b;font-family:inherit;font-size:15px;font-weight:600;text-decoration:underline;cursor:pointer">Dismiss</button></div></section>';}
 function favicon(url){try{return 'https://www.google.com/s2/favicons?domain='+new URL(url).hostname+'&sz=64';}catch(e){return '';}}
 function withUtm(url){try{const u=new URL(url);if(u.hostname.endsWith('optinformarketing.substack.com'))return url;u.searchParams.set('utm_source','optinformarketing');u.searchParams.set('utm_medium','directory');return u.toString();}catch(e){return url;}}
-function rowA(i,rank){const fav=favicon(i.url);return '<a class="row" href="'+esc(withUtm(i.url))+'" target="_blank" rel="noopener noreferrer">'+(rank?'<span class="rank">'+rank+'</span>':'')+'<div class="tile"><img src="'+fav+'" alt="" width="26" height="26" onerror="this.parentNode.innerHTML=\'<b>'+esc(i.initial)+'</b>\'"></div><div class="rt"><strong>'+esc(i.name)+'</strong><span>'+esc(i.desc)+'</span></div></a>';}
+const FAVFIX={'Kleo':'https://t3.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https://kleo.framer.website&size=64','Shield Analytics':'https://t3.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https://shieldapp.ai&size=64','Google Ads Transparency Center':'https://www.google.com/s2/favicons?domain=google.com&sz=64','opt-in for marketing':'logo-mark.svg','Looker Studio':'','Lasso':''};
+function rowA(i,rank){const fav=FAVFIX.hasOwnProperty(i.name)?FAVFIX[i.name]:favicon(i.url);return '<a class="row" href="'+esc(withUtm(i.url))+'" target="_blank" rel="noopener noreferrer">'+(rank?'<span class="rank">'+rank+'</span>':'')+'<div class="tile">'+(fav?'<img src="'+esc(fav)+'" alt="" width="26" height="26" onerror="this.parentNode.innerHTML=\'<b>'+esc(i.initial)+'</b>\'">':'<b>'+esc(i.initial)+'</b>')+'</div><div class="rt"><strong>'+esc(i.name)+'</strong><span>'+esc(i.desc)+'</span></div></a>';}
 function row(i,rank){const on=saved(i.name);return '<div class="rw">'+rowA(i,rank)+'<button type="button" class="save" data-n="'+esc(i.name)+'" aria-pressed="'+on+'" aria-label="Save '+esc(i.name)+' to my stack"><svg width="20" height="20" viewBox="0 0 24 24" fill="'+(on?'currentColor':'none')+'" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-6-4-6 4z"/></svg></button></div>';}
 const more=(title,o,n)=>'<button type="button" class="more" data-t="'+esc(title)+'" aria-expanded="'+o+'">'+(o?'Show less':'See all ('+n+')')+' <span style="display:inline-flex;transform:'+(o?'rotate(180deg)':'none')+'">'+chev+'</span></button>';
 function card(title,items){const o=!!open[title];const can=items.length>LIMIT;
