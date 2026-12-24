@@ -13,65 +13,93 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-.chip:hover{border-color:#012b1b!important}
-.chip:focus-visible,.chip-clear:focus-visible{outline:2px solid #3d6b14;outline-offset:3px}
-body{margin:0}
-#q:focus-visible{outline:2px solid #3d6b14;outline-offset:3px}
-.save:hover{background:#e5ffb8}
-.save:focus-visible,.unsave:focus-visible,.stack-copy:focus-visible,.stack-clear:focus-visible{outline:2px solid #3d6b14;outline-offset:3px}
-#mystack section .stack-copy:focus-visible,#mystack section .stack-link:focus-visible,#mystack section .stack-mail:focus-visible,#mystack section .stack-clear:focus-visible{outline-color:#bcf35b}
+:root{--ink:#012b1b;--muted:#4b6358;--line:#dfe8e1;--bg:#f6f9f4;--lime:#bcf35b;--pale:#e5ffb8;--link:#3d6b14;--shadow:0 1px 2px rgba(1,43,27,.04),0 4px 16px rgba(1,43,27,.04)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg)}
 a{color:inherit}
-.row:hover{background:#ffffff}
-.nav:hover{background:#f5faee}
+button{font-family:inherit}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);padding:20px 20px 8px;display:flex;flex-direction:column;gap:8px}
+.card-h{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:0 10px}
+.card-h h3{margin:0;font-family:'Inter Tight','SF Pro Display',-apple-system,system-ui,sans-serif;font-size:20px;line-height:26px;font-weight:700;letter-spacing:-0.01em}
+.card-h span{font-size:12px;line-height:16px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.list{display:flex;flex-direction:column;gap:2px}
+.list2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:24px}
+@media (max-width:700px){.list2{grid-template-columns:1fr}}
+.rw{position:relative}
+.row{display:flex;align-items:flex-start;gap:14px;padding:10px 54px 10px 10px;border-radius:12px;text-decoration:none;color:inherit;transition:background .15s ease}
+.row:hover{background:#f3f8ef}
+.rank{flex:none;width:22px;padding-top:2px;font-size:13px;line-height:20px;font-weight:700;color:var(--muted);font-variant-numeric:tabular-nums}
+.tile{width:40px;height:40px;flex:none;border-radius:10px;border:1px solid var(--line);overflow:hidden;background:#fff;display:flex;align-items:center;justify-content:center}
+.tile img{width:26px;height:26px;object-fit:contain;display:block}
+.tile b{font-family:'Inter Tight',sans-serif;font-size:16px;font-weight:800;color:var(--ink)}
+.rt{min-width:0;display:flex;flex-direction:column;gap:1px}
+.rt strong{font-size:15px;line-height:22px;font-weight:600}
+.rt span{font-size:14px;line-height:20px;color:var(--muted);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;text-wrap:pretty}
+.save{position:absolute;right:4px;top:9px;width:44px;height:44px;border:0;border-radius:999px;background:transparent;color:var(--ink);display:flex;align-items:center;justify-content:center;cursor:pointer;opacity:.35;transition:opacity .15s ease,background .15s ease}
+.rw:hover .save,.save:focus-visible,.save[aria-pressed="true"]{opacity:1}
+@media (hover:none){.save{opacity:.7}}
+.save:hover{background:var(--pale)}
+.more{align-self:flex-start;display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 10px;border:0;background:transparent;font-size:14px;font-weight:600;color:var(--link);cursor:pointer}
 .more:hover{text-decoration:underline}
-.ghost:hover{background:#f5faee}
-.row:focus-visible,.nav:focus-visible,.more:focus-visible,.ghost:focus-visible,footer a:focus-visible{outline:2px solid #3d6b14;outline-offset:3px}
+.chip{min-height:40px;padding:0 16px;border-radius:999px;font-size:14px;font-weight:600;cursor:pointer;transition:border-color .15s ease,background .15s ease}
+.chip:hover{border-color:var(--ink)!important}
+.nav{padding:10px 14px;border-radius:999px;font-size:15px;font-weight:600;text-decoration:none;transition:background .15s ease}
+.nav:hover{background:#eaf3e3}
+.pill{display:inline-flex;align-items:center;height:40px;padding:0 18px;border-radius:999px;background:var(--ink);color:var(--pale);font-size:14px;font-weight:600;text-decoration:none;transition:background .15s ease}
+.pill:hover{background:#0a4029}
+.sub:hover{filter:brightness(.97)}
+.search{position:relative;max-width:560px}
+.search svg{position:absolute;left:18px;top:50%;transform:translateY(-50%);color:var(--muted);pointer-events:none}
+#q{height:52px;width:100%;padding:0 20px 0 48px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--ink);font-family:inherit;font-size:16px;box-shadow:var(--shadow)}
+#q::placeholder{color:#6f8478}
 .wrap{padding:16px 32px 64px}
 @media (max-width:599px){.wrap{padding:16px 20px 64px}}
-.band input:focus-visible,.band a:focus-visible{outline:2px solid #bcf35b;outline-offset:3px}
+h1{text-wrap:balance}
+:focus-visible{outline:2px solid var(--link);outline-offset:3px}
+#mystack section :focus-visible,.subcard :focus-visible{outline-color:var(--lime)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
-<div style="min-height: 100vh; background: #ffffff; font-family: Inter, 'SF Pro Text', -apple-system, system-ui, sans-serif; color: #012b1b; box-sizing: border-box; -webkit-font-smoothing: antialiased">
-<div class="wrap" style="max-width: 960px; margin: 0 auto; box-sizing: border-box; display: flex; flex-direction: column; gap: 48px">
+<div style="min-height: 100vh; font-family: Inter, 'SF Pro Text', -apple-system, system-ui, sans-serif; color: #012b1b; box-sizing: border-box; -webkit-font-smoothing: antialiased">
+<div class="wrap" style="max-width: 960px; margin: 0 auto; box-sizing: border-box; display: flex; flex-direction: column; gap: 40px">
 
-<header style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; padding: 16px 0; border-bottom: 1px solid #c9d6cd">
+<header style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; padding: 12px 0">
 <img src="logo-wordmark.svg" alt="opt-in for marketing" style="height: 32px; display: block">
-<nav aria-label="Main" style="display: flex; gap: 4px">
-<a class="nav" href="#latest" style="padding: 10px 14px; border-radius: 999px; font-size: 15px; font-weight: 600; text-decoration: none">Latest</a>
-<a class="nav" href="https://tally.so/r/Ar7eGl" target="_blank" rel="noopener noreferrer" style="padding: 10px 14px; border-radius: 999px; font-size: 15px; font-weight: 600; text-decoration: none">Submit</a>
+<nav aria-label="Main" style="display: flex; align-items: center; gap: 4px">
+<a class="nav" href="#latest">Latest</a>
+<a class="pill" href="https://tally.so/r/Ar7eGl" target="_blank" rel="noopener noreferrer">Suggest a tool</a>
 </nav>
 </header>
 
-<div style="display: flex; flex-direction: column; gap: 16px; max-width: 680px">
-<span style="font-size: 12px; line-height: 16px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #4b6358">Tools directory</span>
-<h1 style="margin: 0; font-family: 'Inter Tight', 'SF Pro Display', -apple-system, system-ui, sans-serif; font-size: 40px; line-height: 44px; font-weight: 800; letter-spacing: -0.03em">The marketing toolbox</h1>
-<p style="margin: 0; font-size: 20px; line-height: 30px; color: #4b6358">A curated directory of tools for marketers, from content to paid media.</p>
+<div style="display: flex; flex-direction: column; gap: 20px; padding-top: 8px">
+<div style="display: flex; flex-direction: column; gap: 12px; max-width: 720px">
+<span style="font-size: 12px; line-height: 16px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted)">Tools directory</span>
+<h1 style="margin: 0; font-family: 'Inter Tight', 'SF Pro Display', -apple-system, system-ui, sans-serif; font-size: clamp(36px, 6vw, 56px); line-height: 1.04; font-weight: 800; letter-spacing: -0.035em">The marketing toolbox</h1>
+<p style="margin: 0; font-size: 18px; line-height: 28px; color: var(--muted); max-width: 520px; text-wrap: balance">A curated directory of tools for marketers, from content to paid media.</p>
+</div>
+<div class="search"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="q" type="search" aria-label="Search tools" autocomplete="off"></div>
 </div>
 
-<div class="band" style="background: #012b1b; border-radius: 24px; padding: 48px 32px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px">
-<div style="display: flex; flex-direction: column; gap: 8px; flex: 1 1 280px; min-width: 0">
-<h2 style="margin: 0; font-family: 'Inter Tight', 'SF Pro Display', -apple-system, system-ui, sans-serif; font-size: 28px; line-height: 34px; font-weight: 800; letter-spacing: -0.02em; color: #ffffff">Get the best new tools in your inbox.</h2>
-<p style="margin: 0; font-size: 17px; line-height: 28px; color: #e5ffb8">Fresh picks for marketers, straight from the opt-in for marketing newsletter.</p>
+<div class="subcard card" style="flex-direction: row; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 24px; padding: 20px 24px">
+<div style="display: flex; flex-direction: column; gap: 2px; flex: 1 1 280px; min-width: 0">
+<h2 style="margin: 0; font-size: 17px; line-height: 24px; font-weight: 700">Get the best new tools in your inbox.</h2>
+<p style="margin: 0; font-size: 15px; line-height: 22px; color: var(--muted)">Fresh picks for marketers, straight from the opt-in for marketing newsletter.</p>
 </div>
-<div style="display: flex; flex-wrap: wrap; gap: 12px; flex: 0 1 auto; min-width: 0">
-<input type="email" aria-label="Email address" placeholder="you@example.com" id="email" style="height: 44px; box-sizing: border-box; width: 240px; max-width: 100%; padding: 0 18px; border: 0; border-radius: 999px; background: #ffffff; color: #012b1b; font-family: inherit; font-size: 15px">
-<a class="sub" href="https://tally.so/r/rDjMM2" target="_blank" rel="noopener noreferrer" style="display: inline-flex; align-items: center; height: 44px; box-sizing: border-box; padding: 0 24px; border-radius: 999px; background: #bcf35b; color: #012b1b; font-size: 15px; font-weight: 600; text-decoration: none">Subscribe</a>
+<div style="display: flex; flex-wrap: wrap; gap: 8px; flex: 1 1 280px; max-width: 460px; min-width: 0">
+<input type="email" aria-label="Email address" placeholder="you@example.com" id="email" style="height: 44px; flex: 1 1 150px; min-width: 0; padding: 0 18px; border: 1px solid var(--line); border-radius: 999px; background: #fff; color: var(--ink); font-family: inherit; font-size: 15px">
+<a class="sub" href="https://tally.so/r/rDjMM2" target="_blank" rel="noopener noreferrer" style="display: inline-flex; align-items: center; height: 44px; padding: 0 24px; border-radius: 999px; background: var(--lime); color: var(--ink); font-size: 15px; font-weight: 600; text-decoration: none">Subscribe</a>
 </div>
 </div>
 
-<div style="display: flex; flex-direction: column; gap: 32px">
-
-<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 16px">
-<a class="ghost" href="https://tally.so/r/Ar7eGl" target="_blank" rel="noopener noreferrer" style="display: inline-flex; align-items: center; height: 44px; box-sizing: border-box; padding: 0 24px; border: 2px solid #012b1b; border-radius: 999px; font-size: 15px; font-weight: 600; color: #012b1b; text-decoration: none">Suggest a tool</a>
-</div>
+<div style="display: flex; flex-direction: column; gap: 24px">
 
 <div id="sharedstack"></div>
 <div id="mystack"></div>
-<div style="display:flex;flex-direction:column;gap:8px"><label for="q" style="font-size:12px;line-height:16px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:#4b6358">Search tools</label><input id="q" type="search" autocomplete="off" style="height:44px;box-sizing:border-box;width:100%;max-width:480px;padding:0 18px;border:1px solid #c9d6cd;border-radius:999px;background:#ffffff;color:#012b1b;font-family:inherit;font-size:15px"></div>
 <div id="usecases" style="display: flex; flex-wrap: wrap; gap: 8px"></div>
 <div id="usecase-info" aria-live="polite" style="display: none; font-size: 15px; line-height: 22px; color: #4b6358"></div>
-<div id="latest" style="display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start">
+<div id="latest"></div>
+<div id="dir" style="display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start">
 
 <div id="colLeft" style="flex: 1 1 400px; min-width: 0; display: flex; flex-direction: column; gap: 24px"></div>
 <div id="colRight" style="flex: 1 1 400px; min-width: 0; display: flex; flex-direction: column; gap: 24px"></div>
@@ -79,7 +107,7 @@ a{color:inherit}
 
 </div>
 
-<footer style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; padding-top: 24px; border-top: 1px solid #c9d6cd; font-size: 13px; line-height: 18px; font-weight: 500; color: #4b6358">
+<footer style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; padding-top: 24px; border-top: 1px solid var(--line); font-size: 13px; line-height: 18px; font-weight: 500; color: #4b6358">
 <div style="display: flex; align-items: center; gap: 12px">
 <img src="logo-mark.svg" alt="" style="height: 24px; width: 24px; display: block">
 <span>A curated directory by opt-in for marketing. Suggestions welcome.</span>
@@ -304,7 +332,7 @@ const USE={
 };
 const useMatch=i=>(!active||(USE[i.name]||[]).indexOf(active)>-1)&&(!qs||(i.name+' '+i.desc).toLowerCase().indexOf(qs)>-1);
 function chips(){const el=document.getElementById('usecases');if(!el)return;
-el.innerHTML='<span style="font-size:12px;line-height:16px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:#4b6358;width:100%">What do you want to do?</span>'+UC.map(u=>{const on=active===u[0];return '<button type="button" class="chip" data-u="'+u[0]+'" aria-pressed="'+on+'" style="min-height:44px;padding:0 18px;border-radius:999px;font-family:inherit;font-size:15px;font-weight:600;cursor:pointer;border:1px solid '+(on?'#012b1b':'#c9d6cd')+';background:'+(on?'#012b1b':'#ffffff')+';color:'+(on?'#e5ffb8':'#012b1b')+'">'+esc(u[1])+'</button>';}).join('');
+el.innerHTML='<span style="font-size:12px;line-height:16px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:var(--muted);width:100%">What do you want to do?</span>'+UC.map(u=>{const on=active===u[0];return '<button type="button" class="chip" data-u="'+u[0]+'" aria-pressed="'+on+'" style="border:1px solid '+(on?'#012b1b':'#dfe8e1')+';background:'+(on?'#012b1b':'#ffffff')+';color:'+(on?'#e5ffb8':'#012b1b')+'">'+esc(u[1])+'</button>';}).join('');
 }
 
 const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');
@@ -318,8 +346,8 @@ let stack=[];try{stack=JSON.parse(localStorage.getItem(SK)||'[]').filter(n=>ALL[
 function persist(){try{localStorage.setItem(SK,JSON.stringify(stack));}catch(e){}}
 const saved=n=>stack.indexOf(n)>-1;
 function stackUI(){const el=document.getElementById('mystack');if(!el)return;
-if(!stack.length){el.innerHTML='<p style="margin:0;font-size:15px;line-height:22px;color:#4b6358">Tap the bookmark on any tool to build your own stack. It stays in this browser.</p>';return;}
-el.innerHTML='<section style="background:#012b1b;border-radius:12px;padding:24px;display:flex;flex-direction:column;gap:16px"><h3 style="margin:0;'+H+';font-size:20px;line-height:26px;font-weight:700;letter-spacing:-0.01em;color:#ffffff">My stack \u00b7 '+stack.length+'</h3><div style="display:flex;flex-wrap:wrap;gap:8px">'+stack.map(n=>'<span style="display:inline-flex;align-items:center;border-radius:999px;background:#e5ffb8;color:#012b1b;font-size:15px;font-weight:600"><a href="'+esc(withUtm(ALL[n].url))+'" target="_blank" rel="noopener noreferrer" style="padding:10px 4px 10px 16px;text-decoration:none">'+esc(n)+'</a><button type="button" class="unsave" data-n="'+esc(n)+'" aria-label="Remove '+esc(n)+' from my stack" style="width:44px;height:44px;border:0;background:transparent;color:#012b1b;font-size:18px;cursor:pointer;border-radius:999px">\u00d7</button></span>').join('')+'</div><div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px"><button type="button" class="stack-link" style="height:44px;padding:0 24px;border:0;border-radius:999px;background:#bcf35b;color:#012b1b;font-family:inherit;font-size:15px;font-weight:600;cursor:pointer">Copy share link</button><a class="stack-mail" href="'+esc(mailHref())+'" style="'+BTN2+'">Email me this list</a><button type="button" class="stack-copy" style="'+BTN2+'">Copy list</button><button type="button" class="stack-clear" style="min-height:44px;padding:0 16px;border:0;background:transparent;color:#e5ffb8;font-family:inherit;font-size:15px;font-weight:600;text-decoration:underline;cursor:pointer">Clear</button></div><p style="margin:0;font-size:15px;line-height:22px;color:#e5ffb8">Want new tools like these? <a href="'+esc(subUrl())+'" target="_blank" rel="noopener noreferrer" style="color:#bcf35b;text-decoration:underline">Get them in your inbox</a></p></section>';}
+if(!stack.length){el.innerHTML='';return;}
+el.innerHTML='<section style="background:#012b1b;border-radius:16px;padding:24px;display:flex;flex-direction:column;gap:16px"><h3 style="margin:0;'+H+';font-size:20px;line-height:26px;font-weight:700;letter-spacing:-0.01em;color:#ffffff">My stack \u00b7 '+stack.length+'</h3><div style="display:flex;flex-wrap:wrap;gap:8px">'+stack.map(n=>'<span style="display:inline-flex;align-items:center;border-radius:999px;background:#e5ffb8;color:#012b1b;font-size:15px;font-weight:600"><a href="'+esc(withUtm(ALL[n].url))+'" target="_blank" rel="noopener noreferrer" style="padding:10px 4px 10px 16px;text-decoration:none">'+esc(n)+'</a><button type="button" class="unsave" data-n="'+esc(n)+'" aria-label="Remove '+esc(n)+' from my stack" style="width:44px;height:44px;border:0;background:transparent;color:#012b1b;font-size:18px;cursor:pointer;border-radius:999px">\u00d7</button></span>').join('')+'</div><div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px"><button type="button" class="stack-link" style="height:44px;padding:0 24px;border:0;border-radius:999px;background:#bcf35b;color:#012b1b;font-family:inherit;font-size:15px;font-weight:600;cursor:pointer">Copy share link</button><a class="stack-mail" href="'+esc(mailHref())+'" style="'+BTN2+'">Email me this list</a><button type="button" class="stack-copy" style="'+BTN2+'">Copy list</button><button type="button" class="stack-clear" style="min-height:44px;padding:0 16px;border:0;background:transparent;color:#e5ffb8;font-family:inherit;font-size:15px;font-weight:600;text-decoration:underline;cursor:pointer">Clear</button></div><p style="margin:0;font-size:15px;line-height:22px;color:#e5ffb8">Want new tools like these? <a href="'+esc(subUrl())+'" target="_blank" rel="noopener noreferrer" style="color:#bcf35b;text-decoration:underline">Get them in your inbox</a></p></section>';}
 let shared=[];try{const g=new URLSearchParams(location.search).get('stack');if(g)shared=g.split('~').filter((n,i,a)=>ALL[n]&&a.indexOf(n)===i);}catch(e){}
 const shareUrl=()=>location.origin+location.pathname+'?stack='+stack.map(encodeURIComponent).join('~');
 const listText=()=>stack.map(n=>n+' - '+ALL[n].url).join('\n');
@@ -329,27 +357,32 @@ const BTN2='min-height:44px;box-sizing:border-box;padding:0 20px;border:2px soli
 function sharedUI(){const el=document.getElementById('sharedstack');if(!el)return;
 if(!shared.length){el.innerHTML='';return;}
 const fresh=shared.filter(n=>!saved(n)).length;
-el.innerHTML='<section style="background:#e5ffb8;border-radius:12px;padding:24px;display:flex;flex-direction:column;gap:16px"><h3 style="margin:0;'+H+';font-size:20px;line-height:26px;font-weight:700;letter-spacing:-0.01em">Shared stack · '+shared.length+'</h3><p style="margin:0;font-size:15px;line-height:22px">Someone sent you their tool stack.</p><div style="display:flex;flex-wrap:wrap;gap:8px">'+shared.map(n=>'<a href="'+esc(withUtm(ALL[n].url))+'" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;min-height:44px;box-sizing:border-box;padding:0 16px;border-radius:999px;background:#ffffff;color:#012b1b;font-size:15px;font-weight:600;text-decoration:none">'+esc(n)+'</a>').join('')+'</div><div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px">'+(fresh?'<button type="button" class="shared-add" style="height:44px;padding:0 24px;border:0;border-radius:999px;background:#012b1b;color:#e5ffb8;font-family:inherit;font-size:15px;font-weight:600;cursor:pointer">Save all to my stack</button>':'')+'<button type="button" class="shared-dismiss" style="min-height:44px;padding:0 16px;border:0;background:transparent;color:#012b1b;font-family:inherit;font-size:15px;font-weight:600;text-decoration:underline;cursor:pointer">Dismiss</button></div></section>';}
+el.innerHTML='<section style="background:#e5ffb8;border-radius:16px;padding:24px;display:flex;flex-direction:column;gap:16px"><h3 style="margin:0;'+H+';font-size:20px;line-height:26px;font-weight:700;letter-spacing:-0.01em">Shared stack · '+shared.length+'</h3><p style="margin:0;font-size:15px;line-height:22px">Someone sent you their tool stack.</p><div style="display:flex;flex-wrap:wrap;gap:8px">'+shared.map(n=>'<a href="'+esc(withUtm(ALL[n].url))+'" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;min-height:44px;box-sizing:border-box;padding:0 16px;border-radius:999px;background:#ffffff;color:#012b1b;font-size:15px;font-weight:600;text-decoration:none">'+esc(n)+'</a>').join('')+'</div><div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px">'+(fresh?'<button type="button" class="shared-add" style="height:44px;padding:0 24px;border:0;border-radius:999px;background:#012b1b;color:#e5ffb8;font-family:inherit;font-size:15px;font-weight:600;cursor:pointer">Save all to my stack</button>':'')+'<button type="button" class="shared-dismiss" style="min-height:44px;padding:0 16px;border:0;background:transparent;color:#012b1b;font-family:inherit;font-size:15px;font-weight:600;text-decoration:underline;cursor:pointer">Dismiss</button></div></section>';}
 function favicon(url){try{return 'https://www.google.com/s2/favicons?domain='+new URL(url).hostname+'&sz=64';}catch(e){return '';}}
 function withUtm(url){try{const u=new URL(url);if(u.hostname.endsWith('optinformarketing.substack.com'))return url;u.searchParams.set('utm_source','optinformarketing');u.searchParams.set('utm_medium','directory');return u.toString();}catch(e){return url;}}
-function rowA(i){const fav=favicon(i.url);return '<a class="row" href="'+esc(withUtm(i.url))+'" target="_blank" rel="noopener noreferrer" style="display: flex; align-items: flex-start; gap: 14px; padding: 10px 54px 10px 10px; margin: 0; border-radius: 12px; text-decoration: none; color: inherit"><div style="width:40px;height:40px;flex:none;border-radius:12px;border:1px solid #c9d6cd;overflow:hidden;background:#fff;display:flex;align-items:center;justify-content:center;"><img src="'+fav+'" alt="" width="28" height="28" style="width:28px;height:28px;object-fit:contain;display:block;" onerror="this.parentNode.innerHTML=\'<span style=&quot;font-family:Inter Tight,sans-serif;font-size:16px;font-weight:800;color:#012b1b&quot;>'+esc(i.initial)+'</span>\'"></div><div style="min-width: 0; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 15px; line-height: 22px; font-weight: 600">'+esc(i.name)+'</span><span style="font-size: 15px; line-height: 22px; color: #4b6358">'+esc(i.desc)+'</span></div></a>';}
-function row(i){const on=saved(i.name);return '<div style="position:relative;margin:0 -10px">'+rowA(i)+'<button type="button" class="save" data-n="'+esc(i.name)+'" aria-pressed="'+on+'" aria-label="Save '+esc(i.name)+' to my stack" style="position:absolute;right:4px;top:9px;width:44px;height:44px;border:0;border-radius:999px;background:transparent;color:#012b1b;display:flex;align-items:center;justify-content:center;cursor:pointer"><svg width="20" height="20" viewBox="0 0 24 24" fill="'+(on?'currentColor':'none')+'" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-6-4-6 4z"/></svg></button></div>';}
+function rowA(i,rank){const fav=favicon(i.url);return '<a class="row" href="'+esc(withUtm(i.url))+'" target="_blank" rel="noopener noreferrer">'+(rank?'<span class="rank">'+rank+'</span>':'')+'<div class="tile"><img src="'+fav+'" alt="" width="26" height="26" onerror="this.parentNode.innerHTML=\'<b>'+esc(i.initial)+'</b>\'"></div><div class="rt"><strong>'+esc(i.name)+'</strong><span>'+esc(i.desc)+'</span></div></a>';}
+function row(i,rank){const on=saved(i.name);return '<div class="rw">'+rowA(i,rank)+'<button type="button" class="save" data-n="'+esc(i.name)+'" aria-pressed="'+on+'" aria-label="Save '+esc(i.name)+' to my stack"><svg width="20" height="20" viewBox="0 0 24 24" fill="'+(on?'currentColor':'none')+'" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-6-4-6 4z"/></svg></button></div>';}
+const more=(title,o,n)=>'<button type="button" class="more" data-t="'+esc(title)+'" aria-expanded="'+o+'">'+(o?'Show less':'See all ('+n+')')+' <span style="display:inline-flex;transform:'+(o?'rotate(180deg)':'none')+'">'+chev+'</span></button>';
 function card(title,items){const o=!!open[title];const can=items.length>LIMIT;
-return '<section style="background: #f5faee; border-radius: 12px; padding: 24px 24px 12px; display: flex; flex-direction: column; gap: 12px"><h3 style="margin: 0; '+H+'; font-size: 20px; line-height: 26px; font-weight: 700; letter-spacing: -0.01em">'+esc(title)+'</h3><div style="display: flex; flex-direction: column; gap: 2px">'+(o?items:items.slice(0,LIMIT)).map(row).join('')+'</div>'+(can?'<button type="button" class="more" data-t="'+esc(title)+'" aria-expanded="'+o+'" style="align-self: center; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px; border: 0; background: transparent; font-family: inherit; font-size: 15px; font-weight: 600; color: #012b1b; cursor: pointer">'+(o?'Show less':'See all ('+items.length+')')+' <span style="display: inline-flex; transform: '+(o?'rotate(180deg)':'none')+'">'+chev+'</span></button>':'')+'</section>';}
+return '<section class="card"><div class="card-h"><h3>'+esc(title)+'</h3><span>'+items.length+'</span></div><div class="list">'+(o?items:items.slice(0,LIMIT)).map(i=>row(i)).join('')+'</div>'+(can?more(title,o,items.length):'')+'</section>';}
+const LTOP=10;
+function latestCard(items){const o=!!open['Latest'];const can=items.length>LTOP;
+return '<section class="card"><div class="card-h"><h3>Latest</h3><span>Bookmark to save</span></div><div class="list list2">'+(o?items:items.slice(0,LTOP)).map((i,n)=>row(i,n+1)).join('')+'</div>'+(can?more('Latest',o,items.length):'')+'</section>';}
+function cardAll(title,items){return '<section class="card"><div class="card-h"><h3>'+esc(title)+'</h3><span>'+items.length+'</span></div><div class="list">'+items.map(i=>row(i)).join('')+'</div></section>';}
 function infoUI(){const info=document.getElementById('usecase-info');if(!info)return;
 if(!active&&!qs){info.style.display='none';info.innerHTML='';return;}
 let n=0;for(const k in cols)cols[k].forEach(c=>{if(c[0]!=='Latest')n+=c[1].filter(useMatch).length;});
 const u=active?UC.filter(x=>x[0]===active)[0]:null;
 info.innerHTML=(u?'<b>'+esc(u[1])+'</b> · '+esc(u[2])+' · ':'')+(qs?'Search “'+esc(qs)+'” · ':'')+n+' tools <button type="button" class="chip-clear" style="margin-left:8px;min-height:44px;border:0;background:transparent;font-family:inherit;font-size:15px;font-weight:600;color:#3d6b14;text-decoration:underline;cursor:pointer">Show all</button>';info.style.display='block';}
 function render(){chips();stackUI();sharedUI();infoUI();const filtering=!!(active||qs);let any=false;
+document.getElementById('latest').innerHTML=filtering?'':latestCard(latest);
 for(const k in cols){document.getElementById(k).innerHTML=cols[k].map(c=>{
-if(!filtering)return card(c[0],c[1]);
 if(c[0]==='Latest')return '';
+if(!filtering)return card(c[0],c[1]);
 const m=c[1].filter(useMatch);
 if(m.length)any=true;
 return m.length?cardAll(c[0],m):'';}).join('');}
 if(filtering&&!any)document.getElementById('colLeft').innerHTML='<p style="margin:0;font-size:15px;line-height:22px;color:#4b6358">No tools found. Try another word, or <a href="https://tally.so/r/Ar7eGl" target="_blank" rel="noopener noreferrer" style="color:#3d6b14;text-decoration:underline">suggest a tool</a>.</p>';}
-function cardAll(title,items){return '<section style="background: #f5faee; border-radius: 12px; padding: 24px 24px 12px; display: flex; flex-direction: column; gap: 12px"><h3 style="margin: 0; '+H+'; font-size: 20px; line-height: 26px; font-weight: 700; letter-spacing: -0.01em">'+esc(title)+'</h3><div style="display: flex; flex-direction: column; gap: 2px">'+items.map(row).join('')+'</div></section>';}
 document.addEventListener('click',e=>{const c=e.target.closest('.chip');if(c){active=(active===c.dataset.u)?null:c.dataset.u;render();return;}if(e.target.closest('.chip-clear')){active=null;qs='';const qi=document.getElementById('q');if(qi)qi.value='';render();}});
 document.addEventListener('click',e=>{const s=e.target.closest('.save,.unsave');if(s){const n=s.dataset.n,i=stack.indexOf(n);if(i>-1)stack.splice(i,1);else stack.push(n);persist();render();const f=document.querySelector('.save[data-n="'+CSS.escape(n)+'"]');if(f)f.focus();return;}
 if(e.target.closest('.stack-clear')){stack=[];persist();render();return;}
