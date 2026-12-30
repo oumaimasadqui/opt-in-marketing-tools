@@ -261,6 +261,7 @@ h1{text-wrap:balance}
       t('Google Ads Transparency Center', 'https://adstransparency.google.com', 'See ads any advertiser runs on Google.')
     ];
     const latest = [
+      t('Ruby', 'https://myruby.app', 'Library of ad formats that keep running on Instagram, TikTok, YouTube, Facebook, Reddit and X. Shows why each one works and gives you a prompt to remake it for your brand.'),
       t('Coda One', 'https://www.codaone.ai', 'Free AI detector with no daily limit and no signup, plus an AI humanizer, rewriter and grammar checker. Works in the browser and as a Chrome extension.'),
       t('igtrackr', 'https://igtrackr.com', 'Instagram analytics for any public account: follower history, engagement rate and hashtag research, no Instagram login needed. Free plan with 1 analysis a day.'),
       t('Blazly', 'https://www.blazly.ai', 'AI agents that track whether ChatGPT, Gemini, Claude and Google AI Overviews mention your brand, audit your site and write and publish blog posts. Free plan available.'),
@@ -300,7 +301,8 @@ h1{text-wrap:balance}
     ];
     const creativeOps = [
       t('Foreplay', 'https://foreplay.co', 'Save, organize, and share ad inspiration from Facebook Ad Library and TikTok. Built for creative teams running paid social.'),
-      t('Lasso', 'https://www.lassomktg.com', 'Tracks which marketing tools your audience uses — good for targeting B2B content to the right stack.')
+      t('Lasso', 'https://www.lassomktg.com', 'Tracks which marketing tools your audience uses — good for targeting B2B content to the right stack.'),
+      t('Ruby', 'https://myruby.app', 'Library of ad formats that keep running on Instagram, TikTok, YouTube, Facebook, Reddit and X. Shows why each one works and gives you a prompt to remake it for your brand.')
     ];
     const cro = [
       t('Microsoft Clarity', 'https://clarity.microsoft.com', 'Free heatmaps and session recordings with no traffic caps. Does what Hotjar does, without the limits.'),
@@ -343,7 +345,7 @@ const USE={
 'Kleo':['social','measure'],'Taplio':['social'],'Shield Analytics':['social','measure'],
 'Wispr Flow':['content'],'Coda One':['content'],'Writesonic':['content'],
 'SparkToro':['research'],'Exploding Topics':['research','content'],'Milled':['research','newsletter'],'Wappalyzer':['research'],'Keyworddit':['research','content'],'F5Bot':['research'],
-'Foreplay':['ads','research'],'Lasso':['research'],
+'Foreplay':['ads','research'],'Ruby':['ads','research','content'],'Lasso':['research'],
 'Microsoft Clarity':['measure'],'Winware.ai':['lead'],'Tally':['lead'],'Local Falcon':['measure']
 };
 const useMatch=i=>(!active||(USE[i.name]||[]).indexOf(active)>-1)&&(!qs||(i.name+' '+i.desc).toLowerCase().indexOf(qs)>-1);
